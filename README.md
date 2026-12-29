@@ -9,7 +9,7 @@
 
 Use `scrape_search` to list properties for a market. You can also send a shortlist of listing URLs directly to `scrape_listings`.
 
-[Guide](https://scrapfly.io/blog/posts/how-to-scrape-loopnet) · [Python SDK](https://github.com/scrapfly/python-scrapfly) · [Live tests](https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/loopnet-scraper.md)
+[Extracted fields](#extracted-fields) · [Guide](https://scrapfly.io/blog/posts/how-to-scrape-loopnet) · [Python SDK](https://github.com/scrapfly/python-scrapfly) · [Live tests](https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/loopnet-scraper.md)
 
 ## Choose a function
 
@@ -32,6 +32,80 @@ poetry run python run.py scrape_search '{"search_url": "SEARCH_URL", "max_pages"
 The command prints JSON to standard output. Add `> result.json` to save it. A single call can fetch multiple pages and use [API credits](https://scrapfly.io/pricing). Only request data you have permission to access.
 
 If the command reports a missing argument, check the required inputs above. To test the launcher without sending requests, run `python -m unittest -v test_preview`.
+
+## Extracted fields
+
+Each JSON Schema lists common fields. A page may omit some of them.
+
+### `scrape_search`
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "total_pages": {"type": "integer"},
+    "data": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {"type": ["string", "null"]},
+          "name": {"type": ["string", "null"]},
+          "url": {"type": ["string", "null"]},
+          "address": {"type": ["string", "null"]},
+          "city": {"type": ["string", "null"]},
+          "state": {"type": ["string", "null"]},
+          "zip_code": {"type": ["string", "null"]},
+          "price": {"type": ["string", "null"]},
+          "property_type": {"type": ["string", "null"]},
+          "listing_type": {"type": ["string", "null"]},
+          "image": {"type": ["string", "null"]},
+          "data_points": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    }
+  }
+}
+```
+
+<details>
+<summary><code>scrape_listings</code> · id, name, url, description</summary>
+
+```json
+{
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {"type": ["string", "null"]},
+      "name": {"type": ["string", "null"]},
+      "url": {"type": "string"},
+      "description": {"type": ["string", "null"]},
+      "price": {"type": ["string", "null"]},
+      "address": {"type": ["string", "null"]},
+      "city": {"type": ["string", "null"]},
+      "state": {"type": ["string", "null"]},
+      "zip_code": {"type": ["string", "null"]},
+      "property_type": {"type": ["string", "null"]},
+      "property_subtype": {"type": ["string", "null"]},
+      "images": {"type": "array", "items": {"type": "string"}},
+      "video_url": {"type": ["string", "null"]},
+      "broker": {
+        "type": ["object", "null"],
+        "properties": {
+          "name": {"type": ["string", "null"]},
+          "company": {"type": ["string", "null"]},
+          "phone": {"type": ["string", "null"]},
+          "profile_url": {"type": ["string", "null"]}
+        }
+      },
+      "details": {"type": "object"}
+    }
+  }
+}
+```
+
+</details>
 
 ## Source
 
